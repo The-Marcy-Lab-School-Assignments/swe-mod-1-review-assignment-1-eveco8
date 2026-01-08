@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -16,25 +17,24 @@ Using the code block below, explain what it means for a function call to be an "
 ```js
 const double = (num) => {
   return num * 2;
-}
+};
 
 const result = double(5);
 ```
 
 In your response, make sure to cover the following details:
+
 1. Explain what an "expression" is.
 2. Explain how it is determined what value a function call will resolve/evaluate to.
 3. Explain why function calls sometimes resolve/evaluate to `undefined`.
 
 ### Response 1
 
-Your response...
-
----
+An expression is a piece of code that evaluates to a value. The value a function call will evaluate to is determined by whatever that function returns. For example, in the code block above, `double(5)` calls the function where `num` becomes 5 and since the function runs `return num * 2`, it returns `10`. A function call sometimes evaluates to `undefined` when there is no return value.
 
 ## Prompt 2
 
-Analyze the following code. Then, fill in the template below with the callstack and the values of all variables at the moment when the `getFirstLetter()` function has just been called *for the first time* but has NOT yet returned.
+Analyze the following code. Then, fill in the template below with the callstack and the values of all variables at the moment when the `getFirstLetter()` function has just been called _for the first time_ but has NOT yet returned.
 
 ```js
 const buildProfile = (firstName, lastName, age) => {
@@ -42,23 +42,23 @@ const buildProfile = (firstName, lastName, age) => {
   const initials = extractInitials(firstName, lastName);
   const bio = `${fullName} (${initials}) - Age: ${age}`;
   return bio;
-}
+};
 
 const createFullName = (first, last) => {
   const fullName = first + " " + last;
   return fullName;
-}
+};
 
 const extractInitials = (first, last) => {
   const firstInitial = getFirstLetter(first); // <--- we're in this function call
   const lastInitial = getFirstLetter(last);
   return firstInitial + lastInitial;
-}
+};
 
 const getFirstLetter = (name) => {
   // ***draw the callstack at this moment before the return***
   return name[0].toUpperCase();
-}
+};
 
 const userProfile = buildProfile("reuben", "ogbonna", 24);
 console.log(userProfile); // reuben ogbonna (RO) - Age: 24
@@ -76,40 +76,43 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ```
 Callstack: (recent calls at the top)
 ---------------------------
-[           ]
-[           ]
-[           ]
-[           ]
+[     extractInitials      ]
+[     createFullName      ]
+[    buildProfile       ]
+[       getFirstLetter    ]
 
 
 Variables by Scope:
 ---------------------------
 Global Scope:
-- buildProfile = ?
-- createFullName = ?
-- extractInitials = ?
-- getFirstLetter = ?
-- userProfile = ?
+- buildProfile = waiting
+- createFullName = waiting
+- extractInitials = waiting
+- getFirstLetter = waiting
+- userProfile = waiting
 
 buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+- firstName = reuben
+- lastName = ogbonna
+- age = 24
+- fullName = reuben ogbonna
+- initials = RO
+- bio = reuben ogbonna RO - Age: 24
 
 createFullName() scope:
 - (list any parameters/variables)
+- first
+- last
+- fullName
 
 extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+- first = reuben
+- last = ogbonna
+- firstInitial = r
+- lastInitial = o
 
 getFirstLetter() scope:
-- name = ?
+- name = reuben
 ```
 
 ---
@@ -125,7 +128,7 @@ let count = 0;
 
 const incrementA = () => {
   count = count + 1;
-}
+};
 
 incrementA();
 console.log(count);
@@ -139,7 +142,7 @@ let count = 0;
 const incrementB = () => {
   let count = 0;
   count = count + 1;
-}
+};
 
 incrementB();
 console.log(count);
@@ -147,7 +150,7 @@ console.log(count);
 
 ### Response 3
 
-Your response...
+Example A prints out 1 because the `count` variable is declared in the global scope. This means when the function runs the compiler can access and update `count` so that `console.log(count)` logs that updated value. However, example B prints out `0` because a new `count` variable is declared in the scope of the function. This means that when the function runs only that variable changes but `count` in the global scope gets logged to the console since it's the only variable that can be accessed.
 
 ---
 
@@ -173,7 +176,7 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 ### Response 4
 
-Your response...
+I would choose approach A because it is shorter and cleaner code. Approach B is longer and leaves more chance for human error. However approach B allows you to see more clearly what is happening in the code.
 
 ---
 
@@ -183,9 +186,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - Pushes value into new array. Does not mutate original array.
+- `pop()` - Removes last element from array. Mutates original array.
+- `shift()` - Removes first element from array. Mutates original array.
+- `unshift(value)` - Adds given value to the zero index of the array. Mutates original array.
+- `splice(index, deleteCount)` - Starts to remove the element in the given index from the array then removes
+- `slice(start, end)` - Removes element starting from the given start index(inclusive) until the given end index(exclusive).
